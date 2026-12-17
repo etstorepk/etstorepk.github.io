@@ -24,6 +24,8 @@ main{max-width:1020px;margin:0 auto;padding:10px 16px 40px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
 .card{background:#161511;border:1px solid #33301f;border-radius:16px;padding:20px 16px;text-align:center}
 .card .icon{font-size:40px}
+.pimg{width:100%;max-width:300px;aspect-ratio:1;object-fit:cover;border-radius:14px;display:block;margin:0 auto}
+.hero .pimg{max-width:340px;margin:14px auto 4px}
 .card h2{font-size:18px;margin:10px 0 4px}
 .card .price{font-size:24px}
 .card .old{font-size:15px}
@@ -59,6 +61,7 @@ footer a{color:#e8c15a}
 <section class="hero">
 <div class="label">⭐ MAIN DEAL</div>
 <h1>Premium Wireless Earbuds — White</h1>
+<img class="pimg" src="images/white-earbuds.jpg" alt="Premium Wireless Earbuds White">
 <p>Clear sound • Long battery • Comfortable fit</p>
 <p><span class="price">Rs 1,799</span><span class="old">Rs 2,499</span></p>
 <p class="note">FREE delivery all over Pakistan • Cash on Delivery — pay when your parcel arrives</p>
@@ -122,14 +125,14 @@ footer a{color:#e8c15a}
 </footer>
 <script>
 var products=[
-{icon:"🎧",name:"Premium Wireless Earbuds — White",price:1799,old:2499,desc:"Clear sound • Long battery",colours:["White"]},
-{icon:"🎧",name:"Premium Wireless Earbuds — Black",price:1999,old:2999,desc:"Clear sound • Long battery",colours:["Black"]},
-{icon:"🎮",name:"Air39 Transparent LED Earbuds",price:1499,old:2499,desc:"LED display • Multicolour will arrive — colour cannot be chosen",colours:["Multicolour (colour cannot be chosen)"]},
-{icon:"📱",name:"A9 Pro 2 LCD Earbuds",price:2499,old:3499,desc:"LCD touchscreen case • Clear sound",colours:["White"]},
-{icon:"📱",name:"LITO A10 LCD Earbuds",price:1999,old:2999,desc:"LCD display case • Clear sound",colours:["White"]},
-{icon:"✨",name:"Air31 Transparent Pouch Earbuds",price:1499,old:2199,desc:"Transparent pouch case • Multicolour will arrive — colour cannot be chosen",colours:["Multicolour (colour cannot be chosen)"]},
-{icon:"🎧",name:"M10 Wireless Earbuds",price:1499,old:2199,desc:"LED display case • Clear sound",colours:["Black"]},
-{icon:"🎙️",name:"K9 Double Mic",price:1999,old:3000,desc:"Wireless double microphone for videos",colours:["As shown"]}
+{icon:"🎧",name:"Premium Wireless Earbuds — White",price:1799,old:2499,desc:"Clear sound • Long battery",img:"images/white-earbuds.jpg",colours:["White"]},
+{icon:"🎧",name:"Premium Wireless Earbuds — Black",price:1999,old:2999,desc:"Clear sound • Long battery",img:"images/black-earbuds.jpg",colours:["Black"]},
+{icon:"🎮",name:"Air39 Transparent LED Earbuds",price:1499,old:2499,desc:"LED display • Multicolour will arrive — colour cannot be chosen",img:"images/air39.jpg",colours:["Multicolour (colour cannot be chosen)"]},
+{icon:"📱",name:"A9 Pro 2 LCD Earbuds",price:2499,old:3499,desc:"LCD touchscreen case • Clear sound",img:"images/a9-pro2.jpg",colours:["White"]},
+{icon:"📱",name:"LITO A10 LCD Earbuds",price:1999,old:2999,desc:"LCD display case • Clear sound",img:"images/lito-a10.jpg",colours:["White"]},
+{icon:"✨",name:"Air31 Transparent Pouch Earbuds",price:1499,old:2199,desc:"Transparent pouch case • Multicolour will arrive — colour cannot be chosen",img:"images/air31.jpg",colours:["Multicolour (colour cannot be chosen)"]},
+{icon:"🎧",name:"M10 Wireless Earbuds",price:1499,old:2199,desc:"LED display case • Clear sound",img:"images/m10.jpg",colours:["Black"]},
+{icon:"🎙️",name:"K9 Double Mic",price:1999,old:3000,desc:"Wireless double microphone for videos",img:"images/k9.jpg",colours:["As shown"]}
 ];
 var fmt=function(n){return "Rs "+n.toLocaleString("en-PK")};
 var productSel=document.getElementById("product");
@@ -137,7 +140,7 @@ var colourSel=document.getElementById("colour");
 var qtySel=document.getElementById("qty");
 
 document.getElementById("products").innerHTML=products.slice(1).map(function(p,i){
-return '<div class="card"><div class="icon">'+p.icon+'</div><h2>'+p.name+'</h2><p class="note">'+p.desc+'</p><p><span class="price">'+fmt(p.price)+'</span><span class="old">'+fmt(p.old)+'</span></p><p class="note">FREE delivery • Cash on Delivery</p><button class="btn" type="button" onclick="chooseProduct('+(i+1)+')">Order on WhatsApp</button></div>';
+return '<div class="card"><img class="pimg" loading="lazy" src="'+p.img+'" alt="'+p.name+'"><h2>'+p.name+'</h2><p class="note">'+p.desc+'</p><p><span class="price">'+fmt(p.price)+'</span><span class="old">'+fmt(p.old)+'</span></p><p class="note">FREE delivery • Cash on Delivery</p><button class="btn" type="button" onclick="chooseProduct('+(i+1)+')">Order on WhatsApp</button></div>';
 }).join("");
 
 productSel.innerHTML=products.map(function(p,i){
