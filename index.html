@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ET Store — Premium Wireless Earbuds | Cash on Delivery Pakistan</title>
+<meta name="description" content="ET Store Pakistan. Premium wireless earbuds and K9 Double Mic. FREE delivery, Cash on Delivery. Order on WhatsApp 0339 0017540.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#0b0b0d;color:#f5f1e6;line-height:1.5}
+header{text-align:center;padding:42px 18px 26px;background:radial-gradient(ellipse at top,#3a2f10,#0b0b0d 70%)}
+.logo{font-size:42px;font-weight:800;letter-spacing:2px;color:#e8c15a}
+.tag{color:#d8cfb4;margin-top:6px}
+.badges{margin-top:16px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.badges span{border:1px solid #e8c15a;color:#e8c15a;border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700}
+main{max-width:1020px;margin:0 auto;padding:10px 16px 40px}
+.hero{border:2px solid #e8c15a;border-radius:18px;padding:28px 22px;text-align:center;background:#141310;margin-bottom:22px}
+.hero .label{color:#e8c15a;font-weight:800;letter-spacing:1px;font-size:13px}
+.hero h1{font-size:30px;margin:8px 0}
+.price{font-size:34px;font-weight:800;color:#e8c15a}
+.old{color:#9a927c;text-decoration:line-through;font-size:19px;margin-left:8px}
+.note{color:#cfc7ab;font-size:14px;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.card{background:#161511;border:1px solid #33301f;border-radius:16px;padding:20px 16px;text-align:center}
+.card .icon{font-size:40px}
+.card h2{font-size:18px;margin:10px 0 4px}
+.card .price{font-size:24px}
+.card .old{font-size:15px}
+.btn{display:inline-block;margin-top:14px;background:#22c55e;color:#06280f;font-weight:800;text-decoration:none;padding:11px 22px;border-radius:999px;border:0;cursor:pointer;font-size:16px;font-family:inherit}
+.btn:hover{background:#2ee06f}
+.order{margin-top:34px;border:2px solid #e8c15a;border-radius:18px;padding:28px 22px;background:#141310}
+.order h2{color:#e8c15a;font-size:26px;text-align:center}
+.order .sub{text-align:center;color:#cfc7ab;margin:8px 0 20px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field.full{grid-column:1/-1}
+label{font-weight:700;font-size:14px}
+input,select,textarea{background:#0b0b0d;color:#f5f1e6;border:1px solid #4a4426;border-radius:10px;padding:12px;font-size:16px;font-family:inherit;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid #e8c15a;border-color:#e8c15a}
+.summary{grid-column:1/-1;background:#0b0b0d;border:1px solid #33301f;border-radius:12px;padding:14px 16px;font-size:15px}
+.summary .row{display:flex;justify-content:space-between;padding:3px 0}
+.summary .total{font-weight:800;color:#e8c15a;font-size:18px;border-top:1px solid #33301f;margin-top:6px;padding-top:8px}
+.free{color:#2ee06f;font-weight:800}
+.submit{grid-column:1/-1;text-align:center}
+.submit .btn{width:100%;max-width:440px;padding:15px 22px;font-size:18px}
+@media(max-width:620px){form{grid-template-columns:1fr}.hero h1{font-size:25px}}
+footer{text-align:center;color:#9a927c;padding:24px 16px 40px;font-size:14px}
+footer a{color:#e8c15a}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">🎧 ET STORE</div>
+<p class="tag">Premium Wireless Earbuds — Pakistan</p>
+<div class="badges"><span>FREE Delivery</span><span>Cash on Delivery</span><span>WhatsApp: 0339 0017540</span></div>
+</header>
+<main>
+<section class="hero">
+<div class="label">⭐ MAIN DEAL</div>
+<h1>Premium Wireless Earbuds — White</h1>
+<p>Clear sound • Long battery • Comfortable fit</p>
+<p><span class="price">Rs 1,799</span><span class="old">Rs 2,499</span></p>
+<p class="note">FREE delivery all over Pakistan • Cash on Delivery — pay when your parcel arrives</p>
+<button class="btn" type="button" onclick="chooseProduct(0)">Order on WhatsApp</button>
+</section>
+<div class="grid" id="products"></div>
+
+<section class="order" id="order">
+<h2>🛒 Order Form</h2>
+<p class="sub">Fill your details and press the button — WhatsApp will open with your complete order ready. Just press <b>Send</b>.<br><span class="free">Delivery FREE</span> • <b>Cash on Delivery</b> — pay only when your parcel arrives.</p>
+<form id="orderForm">
+<div class="field">
+<label for="name">Full Name *</label>
+<input id="name" name="name" type="text" placeholder="e.g. Ali Ahmed" required autocomplete="name">
+</div>
+<div class="field">
+<label for="phone">Mobile Number *</label>
+<input id="phone" name="phone" type="tel" placeholder="e.g. 03xx xxxxxxx" required autocomplete="tel" minlength="10">
+</div>
+<div class="field full">
+<label for="address">Full Address *</label>
+<textarea id="address" name="address" rows="2" placeholder="House / street / area / mohalla" required autocomplete="street-address"></textarea>
+</div>
+<div class="field">
+<label for="landmark">Nearby Famous Place (Landmark) *</label>
+<input id="landmark" name="landmark" type="text" placeholder="e.g. near Jamia Masjid / main bazaar" required>
+</div>
+<div class="field">
+<label for="city">City *</label>
+<input id="city" name="city" type="text" placeholder="e.g. Karachi" required autocomplete="address-level2">
+</div>
+<div class="field">
+<label for="product">Product *</label>
+<select id="product" name="product" required></select>
+</div>
+<div class="field">
+<label for="colour">Colour *</label>
+<select id="colour" name="colour" required></select>
+</div>
+<div class="field">
+<label for="qty">Quantity *</label>
+<select id="qty" name="qty" required>
+<option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+</select>
+</div>
+<div class="summary">
+<div class="row"><span>Product price</span><span id="sumPrice">Rs 1,799</span></div>
+<div class="row"><span>Delivery</span><span class="free">FREE</span></div>
+<div class="row total"><span>Total — Cash on Delivery</span><span id="sumTotal">Rs 1,799</span></div>
+</div>
+<div class="submit">
+<button class="btn" type="submit">📲 Send Order on WhatsApp</button>
+<p class="note">WhatsApp: 0339 0017540 • No advance payment — pay cash when your parcel arrives.</p>
+</div>
+</form>
+</section>
+</main>
+<footer>
+<p>Order on WhatsApp: <a href="https://wa.me/923390017540">0339 0017540</a> • FREE Delivery • Cash on Delivery 🇵🇰</p>
+<p>ET Store — prices may change; confirm on WhatsApp before ordering.</p>
+</footer>
+<script>
+var products=[
+{icon:"🎧",name:"Premium Wireless Earbuds — White",price:1799,old:2499,desc:"Clear sound • Long battery",colours:["White"]},
+{icon:"🎧",name:"Premium Wireless Earbuds — Black",price:1999,old:2999,desc:"Clear sound • Long battery",colours:["Black"]},
+{icon:"🎮",name:"Air39 Transparent LED Earbuds",price:1499,old:2499,desc:"LED display • Multicolour will arrive — colour cannot be chosen",colours:["Multicolour (colour cannot be chosen)"]},
+{icon:"📱",name:"A9 Pro 2 LCD Earbuds",price:2499,old:3499,desc:"LCD touchscreen case • Clear sound",colours:["White"]},
+{icon:"📱",name:"LITO A10 LCD Earbuds",price:1999,old:2999,desc:"LCD display case • Clear sound",colours:["White"]},
+{icon:"✨",name:"Air31 Transparent Pouch Earbuds",price:1499,old:2199,desc:"Transparent pouch case • Multicolour will arrive — colour cannot be chosen",colours:["Multicolour (colour cannot be chosen)"]},
+{icon:"🎧",name:"M10 Wireless Earbuds",price:1499,old:2199,desc:"LED display case • Clear sound",colours:["Black"]},
+{icon:"🎙️",name:"K9 Double Mic",price:1999,old:3000,desc:"Wireless double microphone for videos",colours:["As shown"]}
+];
+var fmt=function(n){return "Rs "+n.toLocaleString("en-PK")};
+var productSel=document.getElementById("product");
+var colourSel=document.getElementById("colour");
+var qtySel=document.getElementById("qty");
+
+document.getElementById("products").innerHTML=products.slice(1).map(function(p,i){
+return '<div class="card"><div class="icon">'+p.icon+'</div><h2>'+p.name+'</h2><p class="note">'+p.desc+'</p><p><span class="price">'+fmt(p.price)+'</span><span class="old">'+fmt(p.old)+'</span></p><p class="note">FREE delivery • Cash on Delivery</p><button class="btn" type="button" onclick="chooseProduct('+(i+1)+')">Order on WhatsApp</button></div>';
+}).join("");
+
+productSel.innerHTML=products.map(function(p,i){
+return '<option value="'+i+'">'+p.name+' — '+fmt(p.price)+'</option>';
+}).join("");
+
+function refresh(){
+var p=products[Number(productSel.value)];
+colourSel.innerHTML=p.colours.map(function(c){return '<option value="'+c+'">'+c+'</option>';}).join("");
+var qty=Number(qtySel.value);
+document.getElementById("sumPrice").textContent=fmt(p.price)+(qty>1?" × "+qty:"");
+document.getElementById("sumTotal").textContent=fmt(p.price*qty);
+}
+function chooseProduct(i){
+productSel.value=String(i);
+refresh();
+document.getElementById("order").scrollIntoView({behavior:"smooth"});
+document.getElementById("name").focus({preventScroll:true});
+}
+productSel.addEventListener("change",refresh);
+qtySel.addEventListener("change",refresh);
+refresh();
+
+document.getElementById("orderForm").addEventListener("submit",function(e){
+e.preventDefault();
+var p=products[Number(productSel.value)];
+var qty=Number(qtySel.value);
+var lines=[
+"Assalam o Alaikum! I want to order from ET Store.",
+"",
+"Name: "+document.getElementById("name").value.trim(),
+"Mobile Number: "+document.getElementById("phone").value.trim(),
+"Full Address: "+document.getElementById("address").value.trim(),
+"Landmark: "+document.getElementById("landmark").value.trim(),
+"City: "+document.getElementById("city").value.trim(),
+"Product: "+p.name,
+"Colour: "+colourSel.value,
+"Quantity: "+qty,
+"Price: "+fmt(p.price*qty),
+"Delivery: FREE",
+"Payment: Cash on Delivery",
+"Total to pay on delivery: "+fmt(p.price*qty)
+];
+window.open("https://wa.me/923390017540?text="+encodeURIComponent(lines.join("\n")),"_blank");
+});
+</script>
+</body>
+</html>
